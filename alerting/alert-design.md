@@ -42,6 +42,16 @@ The disk-space rules (`<15%` warn for 1h, `<5%` critical for 15m) originally eva
 
 The first cut alerted on `smartctl_exit_status`, a bitfield that latches historical error-log entries, so one past event alerted forever. The replacement alerts on the attributes that predict failure: non-zero reallocated/pending/uncorrectable sector counts (warning), SSD life-left below 5% (warning), and the drive's own `smart_status` failing (critical). SMART is collected only on the hypervisor: the NAS VM sees virtio devices and `smartctl` returns garbage there, so the physical host scrapes all drives once.
 
+## Pool state is not member state
+
+**Symptom.** A member of a four-disk RAIDZ1 pool dropped off its SATA port and ZFS faulted it. The pool ran with no redundancy for 38 hours and no alert fired. It was found by hand, while reading `zpool status` for an unrelated disk swap.
+
+**Root cause.** Three checks existed and each watched the wrong layer. `ZfsPoolNotOnline` reads `node_zfs_zpool_state`, which is the pool's state, and the pool kept reporting ONLINE with a FAULTED member. The SMART rules evaluate drives that are reporting; a drive that vanishes stops producing series, and an absent series satisfies no threshold. The NAS appliance raised its own critical alert, in a web UI nobody was looking at.
+
+**Fix.** Two rules, one per layer. `ZfsPoolMemberNotOnline` alerts on any row of `zpool status` that is not ONLINE, from a few lines added to the host-state textfile script. `DiskMissingFromHost` compares the drive serials seen in the last 7 days with those seen now, guarded by the exporter being up. Both were checked against the live incident before merge: the member series showed FAULTED and the serial query returned the dropped drive.
+
+The general rule: for every health metric, ask what it reports when the thing is gone, not only when it is bad. A threshold on a series that disappears is silent exactly when it matters.
+
 ## Known gap: alert fan-out from a single failure
 
 A 33-minute outage of the Plex host once produced four pages: the genuine blackbox reachability alert plus three downstream kube alerts (`TargetDown`, `KubePodCrashLooping`, `KubeDeploymentReplicasMismatch`) from an exporter that crash-looped when its target vanished. The exporter was fixed to park-and-wait instead of crash-looping (an entrypoint gate that waits for the target before launching, chosen over an initContainer because init containers do not re-run on main-container restarts). Alertmanager inhibition rules to suppress the generic alerts while the service-level alert fires remain an open item, noted here because pretending the gap is closed would defeat the point of writing any of this down.
