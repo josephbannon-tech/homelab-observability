@@ -29,9 +29,10 @@ One file per alert (or fast/slow pair), linked from every alert's `runbook_url` 
 | [zfs-pool-not-online](alerts/zfs-pool-not-online.md) | ZfsPoolNotOnline |
 | [zfs-pool-member-not-online](alerts/zfs-pool-member-not-online.md) | ZfsPoolMemberNotOnline, ZfsPoolMemberErrors (a pool can be ONLINE with a member gone) |
 | [disk-missing-from-host](alerts/disk-missing-from-host.md) | DiskMissingFromHost |
+| [truenas-alert](alerts/truenas-alert.md) | TrueNasAlertCritical, TrueNasAlertWarning (the appliance's own alert list, as a catch-all) |
 | [backup-heartbeat-stale](alerts/backup-heartbeat-stale.md) | BackupHeartbeatStale, VzdumpHeartbeatStale |
 | [jbvm02-maintenance-stale](alerts/jbvm02-maintenance-stale.md) | Jbvm02MaintenanceStale |
-| [docs-lint-stale](alerts/docs-lint-stale.md) | DocsLintStale |
+| [docs-lint-stale](alerts/docs-lint-stale.md) | DocsLintStale, DocsLintFindings |
 | [media-corruption-detected](alerts/media-corruption-detected.md) | MediaCorruptionDetected |
 | [jbvm01-nas-dropbox-mount](alerts/jbvm01-nas-dropbox-mount.md) | NasDropboxMountAbsent, NasDropboxMountUnhealthy |
 | [tautulli-monitoring-down](alerts/tautulli-monitoring-down.md) | TautulliMonitoringDown |
@@ -40,6 +41,7 @@ One file per alert (or fast/slow pair), linked from every alert's `runbook_url` 
 | [wan-reachability](alerts/wan-reachability.md) | WanDown, WanPartialService, UpstreamDnsDown |
 | [wan-bufferbloat](alerts/wan-bufferbloat.md) | WanBufferbloat |
 | [radicale-down](alerts/radicale-down.md) | RadicaleDown |
+| [pim-tools-recipes-down](alerts/pim-tools-recipes-down.md) | PimToolsRecipesDown (a hang, which the unit check cannot see) |
 | [pvc-capacity](alerts/pvc-capacity.md) | PersistentVolumeUsageHigh, PersistentVolumeFillingUp |
 | [llm-server-tier-down](alerts/llm-server-tier-down.md) | LlmServerTierDown |
 | [host-reboot-pending](alerts/host-reboot-pending.md) | HostRebootPending |
