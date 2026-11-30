@@ -18,3 +18,18 @@ The finding gauges are a textfile metric, so they keep exporting their last valu
 ## Why 36 hours
 
 The job runs once a night. 36 hours tolerates one missed run (a reboot across the scheduled time, with `Persistent=true` catching up) and fires on the second.
+
+## DocsLintFindings
+
+| Severity | Condition |
+|----------|-----------|
+| warning | any finding kind above zero for 26h |
+
+The companion alert on the counts themselves. It was held back until the baseline reached zero: against a standing backlog, `> 0` fires from the first evaluation and stays, and an alert that is always on is ignored. Burn the backlog down first, then alert on any return.
+
+26 hours is one day plus the nightly run after it. A finding introduced and fixed in the same working day never fires.
+
+1. Run `python3 scripts/docs-lint.py` from the knowledge-base folder. Each finding is listed with file and line under its kind.
+2. Dead link: the heading it points at was renamed or moved. Repoint the link; do not rename the heading back.
+3. Host doc edited after its `Last verified` date: check the changed facts against the live host, then bump the date. Bumping it without the check defeats the rule.
+4. Follow-up outside the queue: move it to the action list with a link back to the doc.

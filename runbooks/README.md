@@ -32,7 +32,7 @@ One file per alert (or fast/slow pair), linked from every alert's `runbook_url` 
 | [truenas-alert](alerts/truenas-alert.md) | TrueNasAlertCritical, TrueNasAlertWarning (the appliance's own alert list, as a catch-all) |
 | [backup-heartbeat-stale](alerts/backup-heartbeat-stale.md) | BackupHeartbeatStale, VzdumpHeartbeatStale |
 | [jbvm02-maintenance-stale](alerts/jbvm02-maintenance-stale.md) | Jbvm02MaintenanceStale |
-| [docs-lint-stale](alerts/docs-lint-stale.md) | DocsLintStale |
+| [docs-lint-stale](alerts/docs-lint-stale.md) | DocsLintStale, DocsLintFindings |
 | [media-corruption-detected](alerts/media-corruption-detected.md) | MediaCorruptionDetected |
 | [jbvm01-nas-dropbox-mount](alerts/jbvm01-nas-dropbox-mount.md) | NasDropboxMountAbsent, NasDropboxMountUnhealthy |
 | [tautulli-monitoring-down](alerts/tautulli-monitoring-down.md) | TautulliMonitoringDown |
