@@ -49,6 +49,7 @@ One file per alert (or fast/slow pair), linked from every alert's `runbook_url` 
 | [promtail-not-shipping](alerts/promtail-not-shipping.md) | PromtailNotShipping (log shipping on hosts outside the cluster) |
 | [host-state-stale](alerts/host-state-stale.md) | HostStateStale (the watchdog on the four above and below) |
 | [pihole-adlist-stale](alerts/pihole-adlist-stale.md) | PiholeAdlistStale (a blocklist that fails open and silent) |
+| [vaultwarden-down](alerts/vaultwarden-down.md) | VaultwardenDown |
 
 ## Change validation (before merge)
 
