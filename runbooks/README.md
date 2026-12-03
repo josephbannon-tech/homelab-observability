@@ -50,6 +50,7 @@ One file per alert (or fast/slow pair), linked from every alert's `runbook_url` 
 | [host-state-stale](alerts/host-state-stale.md) | HostStateStale (the watchdog on the four above and below) |
 | [pihole-adlist-stale](alerts/pihole-adlist-stale.md) | PiholeAdlistStale (a blocklist that fails open and silent) |
 | [vaultwarden-down](alerts/vaultwarden-down.md) | VaultwardenDown |
+| [https-front-down](alerts/https-front-down.md) | HttpsFrontDown, HttpsFrontCertExpiring |
 
 ## Change validation (before merge)
 
