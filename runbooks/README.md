@@ -20,7 +20,7 @@ One file per alert (or fast/slow pair), linked from every alert's `runbook_url` 
 | [pihole-exporter-burn](alerts/pihole-exporter-burn.md) | PiholeExporterWedged (exporter signal; replaced the burn-rate pair 2026-09) |
 | [nas-burn](alerts/nas-burn.md) | NasErrorBudgetBurnFast/Slow |
 | [tailscale-burn](alerts/tailscale-burn.md) | TailscaleNodeBurnFast/Slow |
-| [smart-drive-warning](alerts/smart-drive-warning.md) | SmartDriveAttributesBad, SmartSsdLifeLeftLow |
+| [smart-drive-warning](alerts/smart-drive-warning.md) | SmartDriveAttributesBad, SmartSsdLifeLeftLow, SmartUncorrectableErrorsRising |
 | [smart-drive-failed](alerts/smart-drive-failed.md) | SmartDriveStatusFailed |
 | [node-filesystem](alerts/node-filesystem.md) | NodeFilesystemLow/Critical |
 | [pve-storage-capacity](alerts/pve-storage-capacity.md) | PveStorageAllocationHigh/Critical (hypervisor thin-pool allocation) |
