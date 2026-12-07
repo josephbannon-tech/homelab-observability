@@ -47,6 +47,7 @@ One file per alert (or fast/slow pair), linked from every alert's `runbook_url` 
 | [host-reboot-pending](alerts/host-reboot-pending.md) | HostRebootPending |
 | [systemd-unit-failed](alerts/systemd-unit-failed.md) | SystemdUnitFailed |
 | [promtail-not-shipping](alerts/promtail-not-shipping.md) | PromtailNotShipping (log shipping on hosts outside the cluster) |
+| [pve-notification-lost](alerts/pve-notification-lost.md) | PveNotificationLost (the hypervisor's own notification failing quietly) |
 | [host-state-stale](alerts/host-state-stale.md) | HostStateStale (the watchdog on the four above and below) |
 | [pihole-adlist-stale](alerts/pihole-adlist-stale.md) | PiholeAdlistStale (a blocklist that fails open and silent) |
 | [vaultwarden-down](alerts/vaultwarden-down.md) | VaultwardenDown |
