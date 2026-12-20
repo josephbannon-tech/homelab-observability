@@ -42,6 +42,7 @@ One file per alert (or fast/slow pair), linked from every alert's `runbook_url` 
 | [wan-bufferbloat](alerts/wan-bufferbloat.md) | WanBufferbloat |
 | [radicale-down](alerts/radicale-down.md) | RadicaleDown |
 | [pim-tools-recipes-down](alerts/pim-tools-recipes-down.md) | PimToolsRecipesDown (a hang, which the unit check cannot see) |
+| [pim-tools-sweep-stale](alerts/pim-tools-sweep-stale.md) | PimToolsSweepStale (a background loop that died or stuck while the service stayed healthy) |
 | [pvc-capacity](alerts/pvc-capacity.md) | PersistentVolumeUsageHigh, PersistentVolumeFillingUp |
 | [llm-server-tier-down](alerts/llm-server-tier-down.md) | LlmServerTierDown |
 | [host-reboot-pending](alerts/host-reboot-pending.md) | HostRebootPending |
