@@ -53,6 +53,9 @@ One file per alert (or fast/slow pair), linked from every alert's `runbook_url` 
 | [pihole-adlist-stale](alerts/pihole-adlist-stale.md) | PiholeAdlistStale (a blocklist that fails open and silent) |
 | [vaultwarden-down](alerts/vaultwarden-down.md) | VaultwardenDown |
 | [https-front-down](alerts/https-front-down.md) | HttpsFrontDown, HttpsFrontCertExpiring |
+| [trivy-scanner-down](alerts/trivy-scanner-down.md) | TrivyOperatorDown, TrivyScansStale (an empty vulnerability dashboard that is not a clean one) |
+| [trivy-critical-in-own-image](alerts/trivy-critical-in-own-image.md) | TrivyCriticalInOwnImage (the runtime half of the CI scan gate; third-party images deliberately excluded) |
+| [trivy-exposed-secret](alerts/trivy-exposed-secret.md) | TrivyExposedSecret |
 
 ## Change validation (before merge)
 
